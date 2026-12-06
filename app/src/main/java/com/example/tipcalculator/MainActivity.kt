@@ -12,6 +12,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.tipcalculator.ui.theme.TipCalculatorTheme
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,11 +43,74 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
+    var orderSum by remember { mutableStateOf("") } //Сумма заказа
+    var dishCount by remember { mutableStateOf("") } //Кол-во заказанных блюд
+
+    Column(
         modifier = modifier
-    )
-}
+            .fillMaxSize()
+            .background(Color(0xFFF7F5FA))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.Top
+    ) {
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Сумма заказа:",
+                fontSize = 12.sp,
+                color = Color.Black
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            BasicTextField(
+                value = orderSum,
+                onValueChange = { orderSum = it },
+                modifier = Modifier
+                    .width(120.dp)
+                    .background(Color(0xFFFFB3D1))
+                    .padding(4.dp),
+                textStyle = TextStyle(
+                    fontSize = 12.sp,
+                    color = Color.Black
+                ),
+                singleLine = true, //экранная клавиатура
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Decimal
+                )
+            )
+           }
+
+        Spacer(modifier = Modifier.height(16.dp))
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Количество блюд:",
+                fontSize = 12.sp,
+                color = Color.Black
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            BasicTextField(
+                value = dishCount, //переменная кол-во блюд
+                onValueChange = { dishCount = it },
+                modifier = Modifier
+                    .width(45.dp)
+                    .background(Color(0xFFFFB3D1))
+                    .padding(4.dp),
+                textStyle = TextStyle(
+                    fontSize = 12.sp,
+                    color = Color.Black
+                ),
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Number
+                )
+            )
+            }
+        }
+    }
+
 
 @Preview(showBackground = true)
 @Composable
