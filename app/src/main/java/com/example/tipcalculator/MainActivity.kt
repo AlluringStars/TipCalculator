@@ -23,6 +23,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.runtime.mutableFloatStateOf
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,6 +48,7 @@ class MainActivity : ComponentActivity() {
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     var orderSum by remember { mutableStateOf("") } //Сумма заказа
     var dishCount by remember { mutableStateOf("") } //Кол-во заказанных блюд
+    var tips by remember { mutableFloatStateOf(0f) } //Процент чаевых
 
     Column(
         modifier = modifier
@@ -108,6 +112,41 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
                 )
             )
             }
+
+        Spacer(modifier = Modifier.height(32.dp))
+        Text(
+            text = "Чаевые:",
+            fontSize = 12.sp,
+            color = Color.Black
+        )
+        Slider(
+            value = tips, //Текущее положение ползунка
+            onValueChange = { tips = it }, //когда передвигаем ползунок
+            valueRange = 0f..25f, //диапазон допустимые значения
+            modifier = Modifier.fillMaxWidth(),
+            colors = SliderDefaults.colors(
+                thumbColor = Color(0xFF5265A4),
+                activeTrackColor = Color(0xFF5265A4),
+                inactiveTrackColor = Color(0xFFDFDDF1)
+            )
+        )
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween //первый слева, второй справа
+        ) {
+            Text(
+                text = "0",
+                fontSize = 18.sp,
+                color = Color.Black
+            )
+            Text(
+                text = "25",
+                fontSize = 18.sp,
+                color = Color.Black
+            )
+        }
+
         }
     }
 
