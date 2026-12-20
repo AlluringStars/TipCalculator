@@ -26,6 +26,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,6 +51,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     var orderSum by remember { mutableStateOf("") } //Сумма заказа
     var dishCount by remember { mutableStateOf("") } //Кол-во заказанных блюд
     var tips by remember { mutableFloatStateOf(0f) } //Процент чаевых
+    var discount by remember { mutableIntStateOf(0) } //Скидка
 
     Column(
         modifier = modifier
@@ -145,6 +148,44 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
                 fontSize = 18.sp,
                 color = Color.Black
             )
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Top
+        ) {
+            Text(
+                text = "Скидка:",
+                fontSize = 18.sp,
+                color = Color.Black,
+                modifier = Modifier.padding(top = 12.dp)
+            )
+            Row(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.SpaceEvenly //равномерно
+            ) {
+                for (percent in listOf(3, 5, 7, 10)) { //список, перебираем с хэлп цикла
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        RadioButton(
+                            selected = discount == percent,
+                            onClick = null,
+                            modifier = Modifier.size(40.dp),
+                            colors = RadioButtonDefaults.colors(
+                                selectedColor = Color(0xFF6750A4),
+                                unselectedColor = Color.Gray
+                            )
+                        )
+                        Text(
+                            text = "$percent%",
+                            fontSize = 18.sp,
+                            color = Color.Black
+                        )
+                    }
+                }
+            }
         }
 
         }
