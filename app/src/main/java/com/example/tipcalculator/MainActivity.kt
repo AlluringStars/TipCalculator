@@ -51,7 +51,13 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     var orderSum by remember { mutableStateOf("") } //Сумма заказа
     var dishCount by remember { mutableStateOf("") } //Кол-во заказанных блюд
     var tips by remember { mutableFloatStateOf(0f) } //Процент чаевых
-    var discount by remember { mutableIntStateOf(0) } //Скидка
+    val discount = when (dishCount.toIntOrNull() ?: 0) { //Скидка
+        in 1..2 -> 3
+        in 3..5 -> 5
+        in 6..10 -> 7
+        in 11..Int.MAX_VALUE -> 10
+        else -> 0
+    }
 
     Column(
         modifier = modifier
